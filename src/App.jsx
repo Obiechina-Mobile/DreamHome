@@ -78,7 +78,7 @@ export default function App() {
   const [searchTerm,setSearchTerm]=useState({location:'',type:'',price:''})
   const toggleFavorite=id=>setFavorites(ids=>ids.includes(id)?ids.filter(item=>item!==id):[...ids,id])
   const onSearch=(location,type,price)=>setSearchTerm({location,type,price})
-  return <BrowserRouter><Header/><Routes>
+  return <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}><Header/><Routes>
     <Route path="/" element={<HomePage favorites={favorites} toggleFavorite={toggleFavorite} onSearch={onSearch}/>}/>
     <Route path="/properties" element={<PropertiesPage favorites={favorites} toggleFavorite={toggleFavorite} searchTerm={searchTerm}/>}/>
     <Route path="/properties/:id" element={<PropertyDetail favorites={favorites} toggleFavorite={toggleFavorite}/>}/>
